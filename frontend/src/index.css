@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+}
+@plugin "daisyui/theme" {
+  name: "dark";
+}
+@plugin "daisyui/theme" {
+  name: "retro";
+}
+@plugin "daisyui/theme" {
+  name: "cyberpunk";
+}
+@plugin "daisyui/theme" {
+  name: "valentine";
+}
+@plugin "daisyui/theme" {
+  name: "aqua";
+}
