@@ -3,7 +3,8 @@ import { useAuthStore } from "../store/useAuthStore";
 import { LogOut, MessageSquare, Settings, User } from "lucide-react";
 
 const Navbar = () => {
-  const { logout, authUser } = useAuthStore();
+  const logout = useAuthStore((s) => s.logout);
+  const authUser = useAuthStore((s) => s.authUser);
 
   return (
     <header

@@ -189,6 +189,27 @@ The app will be available at:
 
 ---
 
+<<<<<<< HEAD
+=======
+## 📸 Screenshots
+
+> _Coming soon — add screenshots of the login, signup, chat, profile, and settings pages here._
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+>>>>>>> 80fd051 (Optimize rerenders, fix socket disconnect, update components)
 ## 👤 Author
 
 **Srujal Mane**

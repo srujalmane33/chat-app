@@ -12,19 +12,21 @@ import { Toaster } from 'react-hot-toast';
 import { useThemeStore } from './store/useThemeStore.js';
 
 
-
-
-
-
 const App = () => {
-  const { authUser , checkAuth , isCheckingAuth } = useAuthStore();
-  const{theme} = useThemeStore();
+  const authUser = useAuthStore((s) => s.authUser);
+  const checkAuth = useAuthStore((s) => s.checkAuth);
+  const isCheckingAuth = useAuthStore((s) => s.isCheckingAuth);
+  const { theme } = useThemeStore();
+  
+
+
+
   useEffect(() => { 
     checkAuth();
   }, [checkAuth]);
 
-  console.log({ authUser }); 
 
+         
   if (isCheckingAuth &&!authUser)
     return (
       <div className='flex items-center justify-center h-screen'>
@@ -47,5 +49,13 @@ const App = () => {
     </div>
   )
 }
+export default App;
 
-export default App
+
+
+
+
+
+
+
+

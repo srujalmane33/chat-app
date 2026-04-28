@@ -5,10 +5,14 @@ import { Users } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
 
 const SideBar = () => {
-    const { getUsers, users, selectedUser, setSelectedUser, isUsersLoading } = useChatStore();
+    const getUsers = useChatStore((s) => s.getUsers);
+    const users = useChatStore((s) => s.users);
+    const selectedUser = useChatStore((s) => s.selectedUser);
+    const setSelectedUser = useChatStore((s) => s.setSelectedUser);
+    const isUsersLoading = useChatStore((s) => s.isUsersLoading);
     
     const [showOnlineOnly, setShowOnlineOnly] = useState(false);
-    const { onlineUsers } = useAuthStore();
+    const onlineUsers = useAuthStore((s) => s.onlineUsers);
 
     useEffect(() => {
         getUsers()

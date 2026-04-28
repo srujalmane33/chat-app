@@ -8,8 +8,11 @@ import { formatMessageTime } from '../lib/utils';
 
 const ChatContainer = () => {
 
-    const { messages, getMessages, isMessagesLoading, selectedUser } = useChatStore();
-     const {authUser} =useAuthStore()
+    const messages = useChatStore((s) => s.messages);
+    const getMessages = useChatStore((s) => s.getMessages);
+    const isMessagesLoading = useChatStore((s) => s.isMessagesLoading);
+    const selectedUser = useChatStore((s) => s.selectedUser);
+    const authUser = useAuthStore((s) => s.authUser);
     useEffect(() => {
         getMessages(selectedUser._id);
     },[selectedUser._id,getMessages])    

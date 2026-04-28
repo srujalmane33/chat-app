@@ -6,7 +6,7 @@ const MessageInput = () => {
   const [text, setText] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const fileInputRef = useRef(null);
-  const { sendMessage } = useChatStore();
+  const sendMessage = useChatStore((s) => s.sendMessage);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];

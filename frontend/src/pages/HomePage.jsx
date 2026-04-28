@@ -5,7 +5,7 @@ import NoChatSelected from "../components/NoChatSelected";
 import { useChatStore } from "../store/useChatStore"
 
 const HomePage = () => {
-const {selectedUser} = useChatStore() 
+const selectedUser = useChatStore((s) => s.selectedUser); 
 
 
   return (
