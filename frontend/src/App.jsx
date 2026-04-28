@@ -6,17 +6,20 @@ import LoginPage from './pages/LoginPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import Navbar from './components/Navbar.jsx';
-import { useAuthStore } from './store/useAuthStore.js';
+import { useAuthActions, useAuthUser, useIsCheckingAuth } from './store/useAuthStore.js';
+import { useSubscribeToMessages } from './store/useChatStore.js';
 import { Loader } from 'lucide-react';
 import { Toaster } from 'react-hot-toast';
 import { useThemeStore } from './store/useThemeStore.js';
 
 
 const App = () => {
-  const authUser = useAuthStore((s) => s.authUser);
-  const checkAuth = useAuthStore((s) => s.checkAuth);
-  const isCheckingAuth = useAuthStore((s) => s.isCheckingAuth);
+  const authUser = useAuthUser();
+  const isCheckingAuth = useIsCheckingAuth();
+  const { checkAuth } = useAuthActions();
   const { theme } = useThemeStore();
+
+  useSubscribeToMessages(authUser?._id);
   
 
 
@@ -50,8 +53,6 @@ const App = () => {
   )
 }
 export default App;
-
-
 
 
 

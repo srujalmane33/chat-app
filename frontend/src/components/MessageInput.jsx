@@ -1,12 +1,14 @@
-import { useRef, useState } from "react";
-import { useChatStore } from "../store/useChatStore";
-import { Image, Send, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { useChatActions } from "../store/useChatStore";
+import { Image, Send, Sparkles, X } from "lucide-react";
 
 const MessageInput = () => {
   const [text, setText] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const fileInputRef = useRef(null);
-  const sendMessage = useChatStore((s) => s.sendMessage);
+  const { sendMessage } = useChatActions();
+  const trimmedText = text.trim();
+  const characterCount = useMemo(() => trimmedText.length, [trimmedText]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -44,32 +46,50 @@ const MessageInput = () => {
   };
 
   return (
-    <div className="p-4 w-full">
+    <div className="composer-surface w-full px-4 pb-4 pt-3 sm:px-5">
       {imagePreview && (
-        <div className="mb-3 flex items-center gap-2">
-          <div className="relative">
+        <div className="mb-3 flex items-center gap-3 rounded-2xl soft-pill p-3">
+          <div className="relative shrink-0">
             <img
               src={imagePreview}
               alt="Preview"
-              className="w-20 h-20 object-cover rounded-lg border border-zinc-700"
+              className="h-16 w-16 rounded-xl object-cover ring-1 ring-base-300"
             />
             <button
               onClick={removeImage}
-              className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-base-300 flex items-center justify-center"
+              className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-base-300"
               type="button"
             >
               <X className="size-3" />
             </button>
           </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium">Attachment ready</p>
+            <p className="truncate text-sm text-base-content/60">This image will travel with the next message.</p>
+          </div>
         </div>
       )}
 
-      <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-        <div className="flex-1 flex gap-2">
+      <form onSubmit={handleSendMessage} className="soft-pill flex items-end gap-2 rounded-[24px] p-2 sm:p-3">
+        <button
+          type="button"
+          className={`btn btn-circle btn-sm sm:btn-md border-0 ${imagePreview ? "bg-primary text-primary-content" : "bg-base-200 text-base-content/60"}`}
+          onClick={() => fileInputRef.current?.click()}
+          aria-label="Attach image"
+        >
+          <Image size={18} />
+        </button>
+
+        <div className="flex-1 space-y-2">
+          <div className="flex items-center gap-2 px-1 text-[11px] uppercase tracking-[0.2em] text-base-content/45">
+            <Sparkles className="size-3.5 text-primary" />
+            <span>Compose</span>
+          </div>
+
           <input
             type="text"
-            className="w-full input input-bordered rounded-lg input-sm sm:input-md"
-            placeholder="Type a message..."
+            className="w-full bg-transparent px-1 text-sm outline-none placeholder:text-base-content/35 sm:text-[15px]"
+            placeholder="Write something sharp, quick, or visual..."
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
@@ -80,25 +100,21 @@ const MessageInput = () => {
             ref={fileInputRef}
             onChange={handleImageChange}
           />
-
-          <button
-            type="button"
-            className={`hidden sm:flex btn btn-circle ${
-              imagePreview ? "text-success" : "text-zinc-400"
-            }`}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Image size={20} />
-          </button>
         </div>
-        
+
+        <div className="flex items-center gap-2">
+          <span className="hidden min-w-10 text-right text-xs text-base-content/45 sm:block">
+            {characterCount}
+          </span>
         <button
           type="submit"
-          className="btn btn-sm btn-circle"
-          disabled={!text.trim() && !imagePreview}
+          className="btn btn-circle btn-sm sm:btn-md bg-primary text-primary-content border-0 shadow-none"
+          disabled={!trimmedText && !imagePreview}
+          aria-label="Send message"
         >
           <Send size={20} />
         </button>
+        </div>
       </form>
     </div>
   );

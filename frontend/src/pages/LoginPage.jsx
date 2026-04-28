@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useAuthStore } from "../store/useAuthStore";
+import { useAuthActions, useIsLoggingIn } from "../store/useAuthStore";
 import AuthImagePattern from "../components/AuthImagePattern";
 import { Link } from "react-router-dom";
-import { Eye, EyeOff, Loader2, Lock, Mail, MessageSquare } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, MessageSquare, Sparkles } from "lucide-react";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,112 +10,118 @@ const LoginPage = () => {
     email: "",
     password: "",
   });
-  const { login, isLoggingIn } = useAuthStore();
+  const isLoggingIn = useIsLoggingIn();
+  const { login } = useAuthActions();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     login(formData);
   };
+
   return (
-     <div className="h-screen grid lg:grid-cols-2">
-      {/* Left Side - Form */}
-      <div className="flex flex-col justify-center items-center p-6 sm:p-12">
-        <div className="w-full max-w-md space-y-8">
-          {/* Logo */}
-          <div className="text-center mb-8">
-            <div className="flex flex-col items-center gap-2 group">
-              <div
-                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20
-              transition-colors"
-              >
-                <MessageSquare className="w-6 h-6 text-primary" />
-              </div>
-              <h1 className="text-2xl font-bold mt-2">Welcome Back</h1>
-              <p className="text-base-content/60">Sign in to your account</p>
-            </div>
-          </div>
+    <div className="min-h-screen lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(540px,0.95fr)]">
+      <div className="flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 lg:px-10">
+        <div className="w-full max-w-xl">
+          <div className="app-frame rounded-[34px] p-5 sm:p-6 lg:p-8">
+            <div className="soft-pill rounded-[28px] p-6 sm:p-7">
+              <div className="mb-8 flex items-start justify-between gap-4">
+                <div>
+                  <div className="mb-4 flex w-fit items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs uppercase tracking-[0.22em] text-primary">
+                    <Sparkles className="size-3.5" />
+                    Welcome back
+                  </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Email</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-base-content/40" />
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/12 text-primary ring-1 ring-primary/15">
+                      <MessageSquare className="size-5" />
+                    </div>
+                    <div>
+                      <h1 className="text-3xl font-semibold tracking-tight">Step back into the room.</h1>
+                      <p className="mt-2 text-sm leading-6 text-base-content/65">
+                        Sign in to continue your threads, live updates, and visual notes.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <input
-                  type="email"
-                  className={`input input-bordered w-full pl-10`}
-                  placeholder="you@example.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                />
               </div>
-            </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Password</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-base-content/40" />
-                </div>
-                <input
-                  type={showPassword ? "text" : "password"}
-                  className={`input input-bordered w-full pl-10`}
-                  placeholder="••••••••"
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                />
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <label className="block">
+                  <span className="mb-2 block text-[11px] uppercase tracking-[0.22em] text-base-content/45">
+                    Email
+                  </span>
+                  <div className="soft-pill flex items-center gap-3 rounded-[22px] px-4 py-3">
+                    <Mail className="size-4 text-primary" />
+                    <input
+                      type="email"
+                      className="w-full bg-transparent text-sm outline-none placeholder:text-base-content/35"
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                  </div>
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-[11px] uppercase tracking-[0.22em] text-base-content/45">
+                    Password
+                  </span>
+                  <div className="soft-pill flex items-center gap-3 rounded-[22px] px-4 py-3">
+                    <Lock className="size-4 text-primary" />
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      className="w-full bg-transparent text-sm outline-none placeholder:text-base-content/35"
+                      placeholder="••••••••"
+                      value={formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    />
+                    <button
+                      type="button"
+                      className="text-base-content/45 transition-colors hover:text-base-content/75"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                    </button>
+                  </div>
+                </label>
+
                 <button
-                  type="button"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  onClick={() => setShowPassword(!showPassword)}
+                  type="submit"
+                  className="btn h-13 w-full rounded-[22px] border-0 bg-primary text-primary-content shadow-none"
+                  disabled={isLoggingIn}
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-base-content/40" />
+                  {isLoggingIn ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      Signing in...
+                    </>
                   ) : (
-                    <Eye className="h-5 w-5 text-base-content/40" />
+                    <>
+                      <span>Enter Chatty</span>
+                      <ArrowRight className="size-4" />
+                    </>
                   )}
                 </button>
+              </form>
+
+              <div className="mt-6 flex items-center justify-between gap-4 rounded-[22px] bg-base-100/70 px-4 py-3 ring-1 ring-base-300/80">
+                <p className="text-sm text-base-content/65">New here? Build your profile and open your first room.</p>
+                <Link to="/signup" className="text-sm font-medium text-primary transition-opacity hover:opacity-80">
+                  Create account
+                </Link>
               </div>
             </div>
-
-            <button type="submit" className="btn btn-primary w-full" disabled={isLoggingIn}>
-              {isLoggingIn ? (
-                <>
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                "Sign in"
-              )}
-            </button>
-          </form>
-
-          <div className="text-center">
-            <p className="text-base-content/60">
-              Don&apos;t have an account?{" "}
-              <Link to="/signup" className="link link-primary">
-                Create account
-              </Link>
-            </p>
           </div>
         </div>
       </div>
 
-      {/* Right Side - Image/Pattern */}
       <AuthImagePattern
-        title={"Welcome back!"}
-        subtitle={"Sign in to continue your conversations and catch up with your messages."}
+        title="Your threads are waiting."
+        subtitle="Sign back in to keep the conversation moving, catch up on live changes, and return to the same visual workspace."
       />
     </div>
   );
 };
-  
 
-
-export default LoginPage
+export default LoginPage;
